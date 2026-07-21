@@ -48,6 +48,19 @@ const Header = () => {
                   </Badge>
                 )}
               </Nav.Link>
+              {userInfo && userInfo.isAdmin && (
+                <NavDropdown title="Control Panel" id="adminmenu">
+                  <NavDropdown.Item as={Link} to="/admin/productlist">
+                    Products
+                  </NavDropdown.Item>
+                  <NavDropdown.Item as={Link} to="/admin/userlist">
+                    Users
+                  </NavDropdown.Item>
+                  <NavDropdown.Item as={Link} to="/admin/orderlist">
+                    Orders
+                  </NavDropdown.Item>
+                </NavDropdown>
+              )}
               {userInfo ? (
                 <>
                   <NavDropdown title={userInfo.name} id="username">
@@ -63,19 +76,6 @@ const Header = () => {
                 <Nav.Link as={Link} to="/login">
                   <FaUser /> Login
                 </Nav.Link>
-              )}
-              {userInfo && userInfo.isAdmin && (
-                <NavDropdown title="Admin" id="adminmenu">
-                  <NavDropdown.Item as={Link} to="/admin/productlist">
-                    Products
-                  </NavDropdown.Item>
-                  <NavDropdown.Item as={Link} to="/admin/userlist">
-                    Users
-                  </NavDropdown.Item>
-                  <NavDropdown.Item as={Link} to="/admin/orderlist">
-                    Orders
-                  </NavDropdown.Item>
-                </NavDropdown>
               )}
             </Nav>
           </Navbar.Collapse>
