@@ -1,70 +1,92 @@
-# Getting Started with Create React App
+# NCShop — Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> **Important:** This frontend is one half of the NCShop project. You must include **both the `frontend` and `backend` codebases** in the same repository to run the application. The UI depends on the Express API for authentication, products, orders, uploads, and PayPal configuration. See the [root README](../README.md) for full setup instructions.
 
-## Available Scripts
+React single-page application for the NCShop eCommerce store. Handles product browsing, cart management, checkout, user profiles, and the admin dashboard.
 
-In the project directory, you can run:
+## Tech Stack
 
-### `npm start`
+- React 19
+- React Router DOM 7
+- Redux Toolkit & RTK Query
+- React Bootstrap 5
+- PayPal React SDK
+- React Helmet Async, React Toastify, React Icons
+- Create React App
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Project Structure
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
+frontend/
+├── public/                 # HTML template, manifest, robots.txt
+└── src/
+    ├── assets/             # Logo and global CSS
+    ├── components/         # Reusable UI (Header, Footer, Product, Paginate, etc.)
+    ├── screens/            # Page views
+    │   └── admin/          # Admin product, user, and order screens
+    ├── slices/             # Redux state and RTK Query API slices
+    ├── utils/              # Cart helpers
+    ├── App.js              # Layout shell
+    ├── constants.js        # API endpoint paths
+    ├── index.js            # Entry point and route definitions
+    └── store.js            # Redux store
+```
 
-### `npm test`
+## Routes
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Route | Access | Description |
+| ----- | ------ | ----------- |
+| `/` | Public | Product listing |
+| `/search/:keyword` | Public | Search results |
+| `/page/:pageNumber` | Public | Paginated products |
+| `/product/:id` | Public | Product details |
+| `/cart` | Public | Shopping cart |
+| `/login`, `/register` | Public | Authentication |
+| `/shipping`, `/payment`, `/placeorder` | Private | Checkout flow |
+| `/order/:id`, `/profile` | Private | Order details, user profile |
+| `/admin/productlist` | Admin | Manage products |
+| `/admin/userlist` | Admin | Manage users |
+| `/admin/orderlist` | Admin | Manage orders |
 
-### `npm run build`
+Navigation uses React Router DOM `Link` with React Bootstrap components via the `as={Link}` prop.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Setup & Run
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Environment variables are configured in the **project root** `.env` file, not inside `frontend/`. Copy `.env.example` to `.env` at the repo root before starting.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+From the **project root**:
 
-### `npm run eject`
+```bash
+# Install all dependencies
+npm install
+npm install --prefix frontend
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+# Run frontend and backend together (recommended)
+npm run dev
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Frontend only (requires the backend API running on port `5001`):
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm run client
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+From this directory:
 
-## Learn More
+```bash
+npm install
+npm start
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- Development URL: [http://localhost:3000](http://localhost:3000)
+- API proxy: `http://localhost:5001` (configured in `package.json`)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Scripts
 
-### Code Splitting
+| Script | Description |
+| ------ | ----------- |
+| `npm start` | Start development server |
+| `npm run build` | Create production build |
+| `npm test` | Run tests |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+For production deployment, build from the project root with `npm run build`, then start the server with `NODE_ENV=production npm start`.
