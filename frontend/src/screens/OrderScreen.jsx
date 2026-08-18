@@ -12,6 +12,7 @@ import {
   useGetPaypalClientIdQuery,
   useDeliverOrderMutation,
 } from "../slices/ordersApiSlice";
+import { addDecimals } from "../utils/cartUtils";
 
 const OrderScreen = () => {
   const { id: orderId } = useParams();
@@ -159,7 +160,7 @@ const OrderScreen = () => {
                       <Link to={`/product/${item.product}`}>{item.name}</Link>
                     </Col>
                     <Col md={4}>
-                      {item.qty} x ${item.price} = ${item.qty * item.price}
+                      {item.qty} x ${item.price} = ${addDecimals(item.qty * item.price)}
                     </Col>
                   </Row>
                 </ListGroup.Item>
