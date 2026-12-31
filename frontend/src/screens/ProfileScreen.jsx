@@ -144,8 +144,8 @@ const ProfileScreen = () => {
                     <Button
                       as={Link}
                       to={`/order/${order._id}`}
-                      className="btn-sm"
-                      variant="light"
+                      className="btn-sm btn-ghost"
+                      variant="ghost"
                     >
                       Details
                     </Button>

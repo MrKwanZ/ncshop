@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Container, Navbar, Nav, Badge, NavDropdown } from "react-bootstrap";
+import { Container, Navbar, Nav, NavDropdown } from "react-bootstrap";
 import { FaShoppingCart, FaUser } from "react-icons/fa";
 import { useSelector, useDispatch } from "react-redux";
 import { useLogoutMutation } from "../slices/usersApiSlice";
@@ -28,24 +28,23 @@ const Header = () => {
     }
   };
 
+  const cartQty = cartItems.reduce((a, c) => a + c.qty, 0);
+
   return (
-    <header>
-      <Navbar bg="dark" variant="dark" expand="md" collapseOnSelect>
+    <header className="site-header">
+      <Navbar expand="md" collapseOnSelect className="site-nav">
         <Container>
           <Navbar.Brand as={Link} to="/">
-            <img src={logo} alt="NCShop" height="40" width="40" />
+            <img src={logo} alt="NCShop" height="32" width="32" />
+            NCShop
           </Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse id="basic-navbar-nav">
-            <Nav className="ms-auto">
+            <Nav className="ms-auto align-items-md-center">
               <SearchBox />
-              <Nav.Link as={Link} to="/cart">
-                <FaShoppingCart /> My Cart
-                {cartItems.length > 0 && (
-                  <Badge pill bg="success" style={{ marginLeft: "5px" }}>
-                    {cartItems.reduce((a, c) => a + c.qty, 0)}
-                  </Badge>
-                )}
+              <Nav.Link as={Link} to="/cart" className="nav-icon-btn">
+                <FaShoppingCart /> Cart
+                {cartQty > 0 && <span className="cart-count">{cartQty}</span>}
               </Nav.Link>
               {userInfo && userInfo.isAdmin && (
                 <NavDropdown title="Control Panel" id="adminmenu">
@@ -61,18 +60,16 @@ const Header = () => {
                 </NavDropdown>
               )}
               {userInfo ? (
-                <>
-                  <NavDropdown title={userInfo.name} id="username">
-                    <NavDropdown.Item as={Link} to="/profile">
-                      Profile
-                    </NavDropdown.Item>
-                    <NavDropdown.Item as={Link} onClick={logoutHandler}>
-                      Logout
-                    </NavDropdown.Item>
-                  </NavDropdown>
-                </>
+                <NavDropdown title={userInfo.name} id="username">
+                  <NavDropdown.Item as={Link} to="/profile">
+                    Profile
+                  </NavDropdown.Item>
+                  <NavDropdown.Item as={Link} onClick={logoutHandler}>
+                    Logout
+                  </NavDropdown.Item>
+                </NavDropdown>
               ) : (
-                <Nav.Link as={Link} to="/login">
+                <Nav.Link as={Link} to="/login" className="nav-icon-btn">
                   <FaUser /> Login
                 </Nav.Link>
               )}

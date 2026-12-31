@@ -16,6 +16,7 @@ NCShop is a modern online store that connects a React frontend to a REST API bac
 - Admin dashboard for products, users, and orders
 - Image uploads for product management (JPEG, PNG, WebP)
 - Sample data seeder for local development
+- Storefront styled as a photography-first shop with a white canvas, pill buttons, and a clear buy flow
 
 ## Project Structure
 

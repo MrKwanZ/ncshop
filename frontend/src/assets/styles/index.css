@@ -3,44 +3,48 @@ main {
 }
 
 .rating span {
-  margin: 0.1rem;
+  margin: 0 var(--spacing-xxs);
 }
 
 .rating svg {
-  color: #f8e825;
+  color: var(--color-ink-deep);
 }
 
 .rating-text {
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding-left: 0.5rem;
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-caption-bold);
+  line-height: var(--leading-caption);
+  padding-left: var(--spacing-xs);
+  color: var(--color-steel);
 }
 
 .product-title {
-  height: 2.5em; /* Set a fixed height */
-  overflow: hidden; /* Hide overflow content */
-  text-overflow: ellipsis; /* Add ellipsis for long text */
-  white-space: nowrap; /* Prevent wrapping */
+  min-height: 2.5em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 table td,
 table th {
-  text-align: center;
+  text-align: left;
 }
 
 .review {
-  margin-top: 30px;
+  margin-top: var(--spacing-xxl);
 }
 
 .review h2 {
-  font-size: 24px;
-  background: #f4f4f4;
-  padding: 10px;
-  border: 1px solid #ddd;
+  font-size: var(--text-heading-sm);
+  font-weight: var(--font-weight-heading-sm);
+  line-height: var(--leading-heading-sm);
+  background: transparent;
+  padding: 0;
+  border: 0;
 }
 
 .review button {
-  margin-top: 10px;
+  margin-top: var(--spacing-sm);
 }
 
 .carousel-caption {
@@ -49,5 +53,5 @@ table th {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(10, 19, 23, 0.45);
 }

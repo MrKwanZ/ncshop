@@ -35,7 +35,7 @@ const CartScreen = () => {
   return (
     <Row>
       <Col md={8}>
-        <h1 style={{ marginBottom: "20px" }}>Shopping Cart</h1>
+        <h1 className="page-heading">Shopping Cart</h1>
         {cartItems.length === 0 ? (
           <Message>
             Your cart is empty. <Link to="/">Start shopping</Link>
@@ -70,8 +70,10 @@ const CartScreen = () => {
                   <Col md={2}>
                     <Button
                       type="button"
-                      variant="light"
+                      variant="ghost"
+                      className="btn-ghost"
                       onClick={() => removeFromCartHandler(item._id)}
+                      aria-label={`Remove ${item.name}`}
                     >
                       <FaTrash />
                     </Button>
@@ -83,7 +85,7 @@ const CartScreen = () => {
         )}
       </Col>
       <Col md={4}>
-        <Card>
+        <Card className="summary-card">
           <ListGroup variant="flush">
             <ListGroup.Item>
               <h2>
@@ -98,7 +100,7 @@ const CartScreen = () => {
             <ListGroup.Item>
               <Button
                 type="button"
-                className="btn-block"
+                className="btn-block btn-buy"
                 disabled={cartItems.length === 0}
                 onClick={checkoutHandler}
               >

@@ -53,8 +53,8 @@ const OrderListScreen = () => {
                   <Button
                     as={Link}
                     to={`/order/${order._id}`}
-                    variant="light"
-                    className="btn-sm"
+                    variant="ghost"
+                    className="btn-sm btn-ghost"
                   >
                     Details
                   </Button>

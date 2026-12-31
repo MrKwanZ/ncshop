@@ -7,16 +7,19 @@ import Footer from "./components/Footer";
 
 const App = () => {
   return (
-    <>
+    <div className="site-shell">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <Header />
-      <main className="py-3">
+      <main id="main-content" className="site-main">
         <Container>
           <Outlet />
         </Container>
       </main>
       <Footer />
       <ToastContainer />
-    </>
+    </div>
   );
 };
 

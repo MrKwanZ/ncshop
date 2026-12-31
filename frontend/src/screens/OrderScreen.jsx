@@ -169,7 +169,7 @@ const OrderScreen = () => {
           </ListGroup>
         </Col>
         <Col md={4}>
-          <Card>
+          <Card className="summary-card">
             <ListGroup variant="flush">
               <ListGroup.Item>
                 <h2>Order Summary</h2>
@@ -224,7 +224,7 @@ const OrderScreen = () => {
                   <ListGroup.Item>
                     <Button
                       type="button"
-                      className="btn btn-block"
+                      className="btn btn-block btn-buy"
                       onClick={deliverOrderHandler}
                     >
                       Mark As Delivered

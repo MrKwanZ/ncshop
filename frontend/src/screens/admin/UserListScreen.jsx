@@ -64,8 +64,8 @@ const UserListScreen = () => {
                   <Button
                     as={Link}
                     to={`/admin/user/${user._id}/edit`}
-                    variant="light"
-                    className="btn-sm"
+                    variant="ghost"
+                    className="btn-sm btn-ghost"
                   >
                     <FaEdit />
                   </Button>

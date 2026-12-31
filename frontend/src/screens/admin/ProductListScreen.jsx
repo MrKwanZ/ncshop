@@ -90,8 +90,8 @@ const ProductListScreen = () => {
                     <Button
                       as={Link}
                       to={`/admin/product/${product._id}/edit`}
-                      variant="light"
-                      className="btn-sm mx-2"
+                      variant="ghost"
+                      className="btn-sm btn-ghost mx-2"
                     >
                       <FaEdit />
                     </Button>

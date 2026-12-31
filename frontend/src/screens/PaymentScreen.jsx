@@ -47,7 +47,7 @@ const PaymentScreen = () => {
             ></Form.Check>
           </Col>
         </Form.Group>
-        <Button type="submit" variant="primary">
+        <Button type="submit" variant="primary" className="btn-buy">
           Continue
         </Button>
       </Form>

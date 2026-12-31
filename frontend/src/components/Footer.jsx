@@ -1,16 +1,12 @@
-import { Container, Row, Col } from "react-bootstrap";
+import { Container } from "react-bootstrap";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer>
+    <footer className="site-footer">
       <Container>
-        <Row>
-          <Col className="text-center py-3">
-            <p>NCShop &copy; {currentYear}</p>
-          </Col>
-        </Row>
+        <p>NCShop &copy; {currentYear}</p>
       </Container>
     </footer>
   );

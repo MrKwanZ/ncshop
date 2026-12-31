@@ -73,13 +73,15 @@ const ProductScreen = () => {
         <>
           <Meta title={product.name} />
           <Row>
-            <Col md={5}>
-              <Image src={product.image} alt={product.name} fluid />
+            <Col md={6}>
+              <div className="pdp-gallery">
+                <Image src={product.image} alt={product.name} fluid />
+              </div>
             </Col>
-            <Col md={4}>
-              <ListGroup variant="flush">
+            <Col md={6}>
+              <ListGroup variant="flush" className="pdp-copy">
                 <ListGroup.Item>
-                  <h3>{product.name}</h3>
+                  <h1>{product.name}</h1>
                 </ListGroup.Item>
                 <ListGroup.Item>
                   <Rating
@@ -87,18 +89,15 @@ const ProductScreen = () => {
                     text={`${product.numReviews} reviews`}
                   />
                 </ListGroup.Item>
-                <ListGroup.Item>Price: ${product.price}</ListGroup.Item>
                 <ListGroup.Item>
-                  Description: {product.description}
+                  <p>{product.description}</p>
                 </ListGroup.Item>
               </ListGroup>
-            </Col>
-            <Col md={3}>
-              <Card>
+              <Card className="summary-card mt-4">
                 <ListGroup variant="flush">
                   <ListGroup.Item>
                     <Row>
-                      <Col>Price:</Col>
+                      <Col>Price</Col>
                       <Col>
                         <strong>${product.price}</strong>
                       </Col>
@@ -106,13 +105,19 @@ const ProductScreen = () => {
                   </ListGroup.Item>
                   <ListGroup.Item>
                     <Row>
-                      <Col>Status:</Col>
+                      <Col>Status</Col>
                       <Col>
-                        <strong>
+                        <span
+                          className={`stock-badge ${
+                            product.countInStock > 0
+                              ? "in-stock"
+                              : "out-of-stock"
+                          }`}
+                        >
                           {product.countInStock > 0
                             ? "In Stock"
                             : "Out of Stock"}
-                        </strong>
+                        </span>
                       </Col>
                     </Row>
                   </ListGroup.Item>
@@ -140,7 +145,7 @@ const ProductScreen = () => {
                   )}
                   <ListGroup.Item>
                     <Button
-                      className="btn-block"
+                      className="btn-block btn-buy"
                       type="button"
                       disabled={product.countInStock === 0}
                       onClick={addToCartHandler}
@@ -158,7 +163,7 @@ const ProductScreen = () => {
               {product.reviews.length === 0 && <Message>No reviews</Message>}
               <ListGroup variant="flush">
                 {product.reviews.map((review) => (
-                  <ListGroup.Item key={review._id}>
+                  <ListGroup.Item key={review._id} className="review-card">
                     <strong>{review.name}</strong>
                     <Rating value={review.rating} />
                     <p>{review.createdAt.substring(0, 10)}</p>

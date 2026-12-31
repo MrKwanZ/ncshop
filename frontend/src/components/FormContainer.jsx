@@ -5,7 +5,7 @@ const FormContainer = ({ children }) => {
     <Container>
       <Row className="justify-content-md-center">
         <Col xs={12} md={6}>
-          {children}
+          <div className="form-panel">{children}</div>
         </Col>
       </Row>
     </Container>

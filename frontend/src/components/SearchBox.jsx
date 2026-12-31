@@ -18,16 +18,16 @@ const SearchBox = () => {
   };
 
   return (
-    <Form onSubmit={submitHandler} className="d-flex">
+    <Form onSubmit={submitHandler} className="search-pill">
       <Form.Control
         type="text"
         name="q"
         onChange={(e) => setKeyword(e.target.value)}
         value={keyword}
-        placeholder="Search Products..."
-        className="mr-sm-2 ml-sm-5"
+        placeholder="Search products"
+        aria-label="Search products"
       ></Form.Control>
-      <Button type="submit" variant="outline-light" className="p-2 mx-2">
+      <Button type="submit" variant="primary" className="btn-sm">
         Search
       </Button>
     </Form>

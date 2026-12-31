@@ -1,17 +1,14 @@
-import { Spinner } from "react-bootstrap";
-
 const Loader = () => {
   return (
-    <Spinner
-      animation="border"
-      role="status"
-      style={{
-        width: "100px",
-        height: "100px",
-        margin: "auto",
-        display: "block",
-      }}
-    ></Spinner>
+    <div className="loader-wrap" role="status" aria-live="polite" aria-label="Loading">
+      {[0, 1, 2, 3].map((item) => (
+        <div key={item}>
+          <div className="skeleton-card" />
+          <div className="skeleton-block skeleton-line" />
+          <div className="skeleton-block skeleton-line" style={{ width: "60%" }} />
+        </div>
+      ))}
+    </div>
   );
 };
 

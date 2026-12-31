@@ -3,10 +3,10 @@ import { Nav } from "react-bootstrap";
 
 const CheckoutSteps = ({ step1, step2, step3, step4 }) => {
   return (
-    <Nav className="justify-content-center mb-4">
+    <Nav className="checkout-steps">
       <Nav.Item>
         {step1 ? (
-          <Nav.Link as={Link} to="/login">
+          <Nav.Link as={Link} to="/login" className="active-step">
             Sign In
           </Nav.Link>
         ) : (
@@ -15,7 +15,7 @@ const CheckoutSteps = ({ step1, step2, step3, step4 }) => {
       </Nav.Item>
       <Nav.Item>
         {step2 ? (
-          <Nav.Link as={Link} to="/shipping">
+          <Nav.Link as={Link} to="/shipping" className="active-step">
             Shipping
           </Nav.Link>
         ) : (
@@ -24,7 +24,7 @@ const CheckoutSteps = ({ step1, step2, step3, step4 }) => {
       </Nav.Item>
       <Nav.Item>
         {step3 ? (
-          <Nav.Link as={Link} to="/payment">
+          <Nav.Link as={Link} to="/payment" className="active-step">
             Payment
           </Nav.Link>
         ) : (
@@ -33,7 +33,7 @@ const CheckoutSteps = ({ step1, step2, step3, step4 }) => {
       </Nav.Item>
       <Nav.Item>
         {step4 ? (
-          <Nav.Link as={Link} to="/placeorder">
+          <Nav.Link as={Link} to="/placeorder" className="active-step">
             Place Order
           </Nav.Link>
         ) : (

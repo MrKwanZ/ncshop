@@ -20,7 +20,7 @@ const HomeScreen = () => {
       {!keyword ? (
         <ProductCarousel />
       ) : (
-        <Link to="/" className="btn btn-light mb-4">
+        <Link to="/" className="btn btn-ghost back-link">
           Back
         </Link>
       )}
@@ -32,7 +32,10 @@ const HomeScreen = () => {
         </Message>
       ) : (
         <>
-          <h1>Products</h1>
+          <div className="page-heading">
+            <h1>{keyword ? `Results for ${keyword}` : "Products"}</h1>
+            <p>Browse the catalog, compare ratings, and add items to your cart.</p>
+          </div>
           <Row>
             {data.products.map((product) => (
               <Col key={product._id} sm={12} md={6} lg={4} xl={3}>
